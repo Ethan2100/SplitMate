@@ -1,8 +1,8 @@
 ------------------------------------------------------------
-SplitMate
+SPLITMATE
 
 ------------------------------------------------------------
-Split bills. Track expenses. Stay in sync.
+**Split bills. Track expenses. Stay in sync.**
 
 SplitMate is a shared expense management app designed to make splitting bills and tracking group expenses simple.
 
