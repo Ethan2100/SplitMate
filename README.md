@@ -8,6 +8,7 @@ SplitMate is a shared expense management app designed to make splitting bills an
 
 Whether you're sharing costs with friends, roommates, or groups, SplitMate helps everyone keep track of who paid, who owes, and where the money goes.
 
+You can test this app at https://ethan2100.github.io/SplitMate/
 ------------------------------------------------------------
 Features:
 
