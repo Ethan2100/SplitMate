@@ -3,10 +3,336 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>SplitMate - Home</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-     <img src="assets/halftones.png" class="background">
+    <img src="assets/halftones.png" class="background" alt="">
+
+    <main class="dashboard">
+        <header class="topbar">
+            <img src="assets/Splitmate.png" class="Logo" alt="SplitMate">
+            <div class="profile-wrap">
+                <button type="button" class="profile" id="profile-button" aria-haspopup="menu" aria-expanded="false">
+                    <span class="profile-avatar" id="profile-avatar" aria-hidden="true"></span>
+                    <span class="profile-name">My account</span>
+                </button>
+                <div class="profile-menu" id="profile-menu" role="menu" hidden>
+                    <button type="button" role="menuitem" data-profile-action="icon">Change profile icon</button>
+                    <button type="button" role="menuitem" data-profile-action="settings">Settings</button>
+                    <button type="button" role="menuitem" data-profile-action="payments">Payment methods</button>
+                </div>
+                <button type="button" class="profile group-settings-top-button" id="group-settings-button" aria-label="Group settings" title="Group settings" hidden>
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.28 7.28 0 0 0-1.63-.94l-.36-2.54A.49.49 0 0 0 13.88 2h-3.84a.49.49 0 0 0-.49.42l-.36 2.54a7.28 7.28 0 0 0-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.64 8.48a.5.5 0 0 0 .12.64l2.03 1.58a6.6 6.6 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.12.21.37.29.61.22l2.39-.96c.5.38 1.04.7 1.63.94l.36 2.54c.04.24.24.42.49.42h3.84c.25 0 .45-.18.49-.42l.36-2.54c.59-.24 1.13-.56 1.63-.94l2.39.96c.24.09.49 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <section class="moneycard" aria-labelledby="wallet-heading">
+            <div class="moneycard-heading">
+                <div>
+                    <p class="eyebrow">SHARED WALLET</p>
+                    <h1 id="wallet-heading">Trip fund</h1>
+                </div>
+                <button type="button" class="text-button" id="edit-target-button">Edit target</button>
+            </div>
+
+            <div class="target-display">
+                <span id="current-amount">KSh 0</span>
+                <span class="target-divider">/</span>
+                <span id="target-amount">KSh 0</span>
+            </div>
+            <p class="target-status" id="target-status" hidden>
+                <span aria-hidden="true">&#10003;</span> Target reached
+            </p>
+            <div class="progress-track" role="progressbar" aria-label="Target progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <p class="progress-caption" id="progress-caption">Set a target to start tracking</p>
+
+            <form class="target-form" id="target-form" hidden>
+                <label for="target-input">Target amount</label>
+                <div class="target-controls">
+                    <span class="currency-prefix">KSh</span>
+                    <input type="number" id="target-input" min="1" step="1" placeholder="5000" required>
+                    <button type="submit" class="small-primary-button">Save</button>
+                </div>
+            </form>
+
+            <form class="amount-form" id="amount-form" hidden>
+                <label for="amount-input">Add to amount</label>
+                <div class="amount-controls">
+                    <span class="currency-prefix">KSh</span>
+                    <input type="number" id="amount-input" min="1" step="1" placeholder="Enter amount" required>
+                    <button type="submit" class="small-secondary-button">Add</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="content-grid">
+            <div class="panel groups-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">YOUR GROUPS</p>
+                        <h2>Groups</h2>
+                    </div>
+                    <button type="button" class="primary-button" id="create-group-button">
+                        <span aria-hidden="true">+</span> Create group
+                    </button>
+                </div>
+
+                <form class="create-group-form" id="create-group-form" hidden>
+                    <label for="group-name">Group name</label>
+                    <input type="text" id="group-name" placeholder="e.g. Weekend trip" maxlength="40" required>
+                    <div class="form-actions">
+                        <button type="button" class="ghost-button" id="cancel-group-button">Cancel</button>
+                        <button type="submit" class="primary-button">Create</button>
+                    </div>
+                </form>
+
+                <div class="group-list" id="group-list">
+                    <div class="empty-state" id="empty-groups">
+                        <div class="empty-icon" aria-hidden="true">+</div>
+                        <p>No groups yet</p>
+                        <span>Create a group to start splitting expenses.</span>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="panel invites-panel" aria-labelledby="invites-heading">
+                <div class="panel-heading compact">
+                    <div>
+                        <p class="eyebrow">MEMBERS</p>
+                        <h2 id="invites-heading">Invite people</h2>
+                    </div>
+                </div>
+
+                <form class="invite-form" id="invite-form">
+                    <label for="invite-group">Invite to group</label>
+                    <select id="invite-group"></select>
+                    <label for="invite-email">Email address</label>
+                    <div class="invite-controls">
+                        <input type="email" id="invite-email" placeholder="friend@example.com" required>
+                        <button type="submit" class="primary-button">Invite</button>
+                    </div>
+                </form>
+
+                <div class="member-list" id="member-list" aria-live="polite">
+                    <div class="empty-members">No invitations yet</div>
+                </div>
+            </aside>
+        </section>
+
+        <section class="group-detail" id="group-detail" hidden aria-labelledby="group-detail-name">
+            <button type="button" class="back-button" id="back-to-dashboard">
+                <span aria-hidden="true">&#8592;</span> Back to groups
+            </button>
+            <header class="group-detail-header">
+                <div>
+                    <p class="eyebrow">GROUP WALLET</p>
+                    <h1 id="group-detail-name"></h1>
+                </div>
+                <div class="group-detail-actions">
+                    <button type="button" class="chat-button" id="group-chat-button" aria-label="Open group chat"></button>
+                </div>
+            </header>
+
+            <section class="moneycard group-wallet-card" id="group-wallet-card" aria-label="Group savings wallet">
+                <div class="moneycard-heading">
+                    <div>
+                        <p class="eyebrow">GROUP SAVINGS</p>
+                        <h2 id="group-wallet-title"></h2>
+                    </div>
+                    <button type="button" class="text-button" id="edit-group-target">Edit target</button>
+                </div>
+                <div class="target-display">
+                    <span id="group-current-amount">KSh 0</span>
+                    <span class="target-divider">/</span>
+                    <span id="group-target-amount">KSh 0</span>
+                </div>
+                <p class="target-status" id="group-target-status" hidden>
+                    <span aria-hidden="true">&#10003;</span> Target reached
+                </p>
+                <div class="progress-track" role="progressbar" aria-label="Group target progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="progress-fill" id="group-progress-fill"></div>
+                </div>
+                <p class="progress-caption" id="group-progress-caption"></p>
+                <form class="target-form" id="group-target-form" hidden>
+                    <label for="group-target-input">Target amount</label>
+                    <div class="target-controls">
+                        <span class="currency-prefix">KSh</span>
+                        <input type="number" id="group-target-input" min="1" step="1" placeholder="5000" required>
+                        <button type="submit" class="small-primary-button">Save</button>
+                    </div>
+                </form>
+                <form class="amount-form" id="group-amount-form" hidden>
+                    <label for="group-amount-input">Add to group amount</label>
+                    <div class="amount-controls">
+                        <span class="currency-prefix">KSh</span>
+                        <input type="number" id="group-amount-input" min="1" step="1" placeholder="Enter amount" required>
+                        <button type="submit" class="small-secondary-button">Add</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="modal-backdrop" id="group-settings-modal" hidden>
+                <div class="modal group-settings-modal" role="dialog" aria-modal="true" aria-labelledby="group-settings-title">
+                    <button type="button" class="modal-close" data-close-modal="group-settings-modal" aria-label="Close">&times;</button>
+                    <p class="eyebrow">GROUP PREFERENCES</p>
+                    <h2 id="group-settings-title">Group settings</h2>
+                    <section class="group-settings-section group-icon-settings">
+                        <div>
+                            <h3>Group icon</h3>
+                            <p class="form-hint">Choose an icon or photo for this group.</p>
+                        </div>
+                        <button type="button" class="icon-action-button group-settings-icon-button" id="detail-group-icon-button" aria-label="Change group icon"></button>
+                    </section>
+                    <section class="group-settings-section">
+                        <h3>Wallet card theme</h3>
+                        <p class="form-hint">Choose a nameplate-style look for this group’s wallet card.</p>
+                        <div class="theme-picker" role="group" aria-label="Wallet card theme">
+                            <button type="button" class="theme-swatch" data-theme="violet" data-label="Violet" aria-label="Violet theme" title="Violet"></button>
+                            <button type="button" class="theme-swatch" data-theme="ocean" data-label="Ocean" aria-label="Ocean theme" title="Ocean"></button>
+                            <button type="button" class="theme-swatch" data-theme="sunset" data-label="Sunset" aria-label="Sunset theme" title="Sunset"></button>
+                            <button type="button" class="theme-swatch" data-theme="forest" data-label="Forest" aria-label="Forest theme" title="Forest"></button>
+                            <button type="button" class="theme-swatch" data-theme="aurora" data-label="Aurora" aria-label="Aurora theme" title="Aurora"></button>
+                            <button type="button" class="theme-swatch" data-theme="midnight" data-label="Midnight" aria-label="Midnight theme" title="Midnight"></button>
+                            <button type="button" class="theme-swatch" data-theme="lagoon" data-label="Lagoon" aria-label="Lagoon theme" title="Lagoon"></button>
+                            <button type="button" class="theme-swatch" data-theme="orchid" data-label="Orchid" aria-label="Orchid theme" title="Orchid"></button>
+                            <button type="button" class="theme-swatch" data-theme="ember" data-label="Ember" aria-label="Ember theme" title="Ember"></button>
+                            <button type="button" class="theme-swatch" data-theme="glacier" data-label="Glacier" aria-label="Glacier theme" title="Glacier"></button>
+                            <button type="button" class="theme-swatch" data-theme="sakura" data-label="Sakura" aria-label="Sakura theme" title="Sakura"></button>
+                            <button type="button" class="theme-swatch" data-theme="graphite" data-label="Graphite" aria-label="Graphite theme" title="Graphite"></button>
+                        </div>
+                    </section>
+                    <section class="group-settings-section">
+                        <h3>Group payment methods</h3>
+                        <form id="group-payment-form" class="group-payment-form">
+                            <div>
+                                <label for="group-payment-method">Method</label>
+                                <select id="group-payment-method">
+                                    <option>M-Pesa</option>
+                                    <option>Bank transfer</option>
+                                    <option>Debit card</option>
+                                    <option>Credit card</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="group-payment-account">Account / phone</label>
+                                <input type="text" id="group-payment-account" placeholder="e.g. 07xx xxx xxx" maxlength="30" required>
+                            </div>
+                            <button type="submit" class="primary-button">Add method</button>
+                        </form>
+                        <div class="group-payment-list" id="group-payment-list"></div>
+                    </section>
+                    <section class="group-settings-section danger-zone">
+                        <h3>Delete this group</h3>
+                        <p class="form-hint">This removes the group wallet, members, messages, and payment methods from this device.</p>
+                        <button type="button" class="danger-button" id="delete-group-button">Delete group</button>
+                    </section>
+                </div>
+            </section>
+
+            <section class="panel group-members-section">
+                <div class="panel-heading compact">
+                    <div>
+                        <p class="eyebrow">IN THIS GROUP</p>
+                        <h2>Members <span class="member-count" id="group-detail-member-count">1</span></h2>
+                    </div>
+                    <button type="button" class="primary-button" id="open-group-invite">Invite people</button>
+                </div>
+                <form class="group-invite-form" id="group-invite-form" hidden>
+                    <label for="group-invite-email">Invite by email</label>
+                    <div class="invite-controls">
+                        <input type="email" id="group-invite-email" placeholder="friend@example.com" required>
+                        <button type="submit" class="primary-button">Open Gmail</button>
+                    </div>
+                    <p class="form-hint">Gmail will open with an invitation draft for you to review and send.</p>
+                </form>
+                <div class="detail-member-list" id="detail-member-list"></div>
+            </section>
+
+            <div class="chat-panel" id="chat-panel" hidden>
+                <div class="chat-heading">
+                    <div>
+                        <strong>Group chat</strong>
+                        <span id="chat-context"></span>
+                    </div>
+                    <button type="button" class="chat-close" id="chat-close" aria-label="Close chat">&times;</button>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <p class="chat-empty">No messages yet</p>
+                </div>
+                <form class="chat-form" id="chat-form">
+                    <input type="text" id="chat-input" placeholder="Write a message" maxlength="200" required>
+                    <button type="submit" class="primary-button">Send</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-backdrop" id="settings-modal" hidden>
+        <section class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+            <button type="button" class="modal-close" data-close-modal="settings-modal" aria-label="Close">&times;</button>
+            <p class="eyebrow">ACCOUNT</p>
+            <h2 id="settings-title">Settings</h2>
+            <form id="settings-form">
+                <label for="display-name">Display name</label>
+                <input type="text" id="display-name" value="My account" maxlength="40">
+                <label for="currency">Currency</label>
+                <select id="currency">
+                    <option value="KES">KES - Kenyan Shilling</option>
+                    <option value="USD">USD - US Dollar</option>
+                </select>
+                <button type="submit" class="primary-button">Save settings</button>
+            </form>
+        </section>
+    </div>
+
+    <div class="modal-backdrop" id="payments-modal" hidden>
+        <section class="modal" role="dialog" aria-modal="true" aria-labelledby="payments-title">
+            <button type="button" class="modal-close" data-close-modal="payments-modal" aria-label="Close">&times;</button>
+            <p class="eyebrow">PAYMENTS</p>
+            <h2 id="payments-title">Payment methods</h2>
+            <form id="payment-form">
+                <label for="payment-method">Payment method</label>
+                <select id="payment-method">
+                    <option>M-Pesa</option>
+                    <option>Debit card</option>
+                    <option>Credit card</option>
+                    <option>Bank transfer</option>
+                </select>
+                <label for="payment-account">Account or phone number</label>
+                <input type="text" id="payment-account" placeholder="07xx xxx xxx" maxlength="30">
+                <button type="submit" class="primary-button">Save payment method</button>
+            </form>
+            <div class="saved-payment" id="saved-payment" hidden></div>
+        </section>
+    </div>
+
+    <div class="modal-backdrop" id="icon-gallery-modal" hidden>
+        <section class="modal icon-gallery-modal" role="dialog" aria-modal="true" aria-labelledby="icon-gallery-title">
+            <button type="button" class="modal-close" data-close-modal="icon-gallery-modal" aria-label="Close">&times;</button>
+            <p class="eyebrow">PERSONALIZE</p>
+            <h2 id="icon-gallery-title">Choose an icon</h2>
+            <div class="icon-gallery" id="icon-gallery"></div>
+            <div class="device-photo-actions">
+                <div class="device-photo-copy">
+                    <strong>Use a photo</strong>
+                    <span>PNG, JPG, WEBP, or GIF · Up to 2 MB</span>
+                </div>
+                <div class="device-photo-buttons">
+                    <label class="ghost-button upload-photo-button" for="device-photo-input">Upload photo</label>
+                    <input type="file" id="device-photo-input" accept="image/*" hidden>
+                    <button type="button" class="ghost-button" id="remove-device-photo" hidden>Remove photo</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="logged.js"></script>
 </body>
 </html>
