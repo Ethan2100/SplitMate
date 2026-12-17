@@ -41,9 +41,9 @@ body {
   max-width: 440px;
   padding: 34px 38px 38px;
   background: var(--card);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.92);
   border-radius: 22px;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+  box-shadow: 0 24px 70px rgba(18, 19, 42, 0.1);
   backdrop-filter: blur(16px);
 }
 
